@@ -57,12 +57,10 @@ details p{margin:8px 0 0}
 footer{padding:26px 0 40px;font-size:13px;color:var(--mu);border-top:1px solid var(--ln);margin-top:20px}
 footer a{color:var(--g)}
 #msg,#tout{font-size:14px;color:var(--g);font-weight:600}
-.wa-float{position:fixed;inset-inline-end:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:50}
-.wa-float svg{width:30px;height:30px;fill:#fff}
 </style>
 </head>
 <body>
-<noscript><div style="padding:14px;background:#fde68a;color:#78350f;text-align:center">Please enable JavaScript to use this page, or message us on WhatsApp: <a href="https://wa.me/9613797701">+961 3 797 701</a>.</div></noscript>
+<noscript><div style="padding:14px;background:#fde68a;color:#78350f;text-align:center">Please enable JavaScript to use this page.</div></noscript>
 <div class="wrap">
 <header>
   <img src="logo.svg" alt="Pharmacy">
@@ -126,6 +124,7 @@ footer a{color:var(--g)}
     <label><span data-i="fRx"></span>
       <select name="rx"><option value="rx1" data-i="rx1"></option><option value="rx2" data-i="rx2"></option><option value="rx3" data-i="rx3"></option></select>
     </label>
+    <label><span data-i="fFile"></span><input type="file" name="files" id="files" accept="image/*,application/pdf" multiple></label>
     <label><span data-i="fRf"></span>
       <select name="rf"><option value="0" data-i="rf0"></option><option value="30" data-i="rf30"></option><option value="60" data-i="rf60"></option><option value="90" data-i="rf90"></option></select>
     </label>
@@ -163,11 +162,17 @@ footer a{color:var(--g)}
 </section>
 
 <section>
-  <div class="contact">
-    <h2 data-i="ctT"></h2>
-    <p data-i="ctD"></p>
-    <a class="btn" id="ctA" target="_blank" rel="noopener" data-i="ctB"></a>
-  </div>
+  <h2 data-i="ctT"></h2>
+  <p class="sub" data-i="ctD"></p>
+  <form id="cf">
+    <div class="two">
+      <label><span data-i="fSn"></span><input name="name" required></label>
+      <label><span data-i="fSw"></span><input name="wa" required placeholder="+1 ..." inputmode="tel"></label>
+    </div>
+    <label><span data-i="cMsg"></span><textarea name="msg" required></textarea></label>
+    <button class="btn" type="submit" data-i="cSend"></button>
+    <div id="cout" style="font-size:14px;color:var(--g);font-weight:600"></div>
+  </form>
 </section>
 
 <footer>
@@ -175,134 +180,132 @@ footer a{color:var(--g)}
   <div data-i="priv"></div>
 </footer>
 </div>
-<a class="wa-float" id="waF" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3C7 3 3 6.6 3 11c0 2 .8 3.8 2.2 5.2L4 21l5-1.6c.9.3 1.9.4 3 .4 5 0 9-3.6 9-8s-4-8-9-8z"/></svg></a>
 
 <script>
 // ===== EDIT THESE =====
-var WHATSAPP = "9613797701";                              // WhatsApp number, digits only, with country code
 var API_URL  = "https://spill-astronaut-stimulate.ngrok-free.dev";   // order server address (no trailing slash). Empty = WhatsApp-only mode
 // ======================
 
 var T = {
 en:{h1:"Your family in Lebanon needs medicine? Pay from abroad. We have it ready for them.",
-sub:"A licensed pharmacist in Lebanon prepares the medicines. You pay online from anywhere in the world. Your parents or relatives simply collect them at the pharmacy.",
+sub:"We connect families abroad with licensed pharmacies in Lebanon. A pharmacist prepares the medicines, you pay online from anywhere in the world, and your parents or relatives collect them at the pharmacy.",
 cta:"Order medicine for my family",trk:"Track an order",
 t1:"Licensed pharmacist",t2:"Pay from anywhere, in US dollars",t3:"Ready when they arrive",t4:"Arabic · Français · English",
 howT:"How it works",
 s1t:"Tell us what is needed",s1d:"Medicine names or a photo of the prescription, and your relative's details.",
 s2t:"We confirm the price",s2d:"The pharmacist checks the order and sends you the total on WhatsApp.",
-s3t:"You pay online",s3d:"Use the payment link or the method you prefer. No card details are typed on this website.",
+s3t:"You pay online",s3d:"You pay the pharmacy directly, with its payment link or a method you prefer. No card details are typed on this website.",
 s4t:"Ready in Lebanon",s4d:"Your relative collects with a pickup code and an ID. You get a message when it is collected.",
 forT:"Made for families split across countries",
 f1t:"Parents' monthly medicines",f1d:"Blood pressure, diabetes, heart and other regular treatments, repeated on schedule.",
 f2t:"After a hospital stay",f2d:"Prescriptions from discharge or a doctor's visit, ready when your family needs them.",
 f3t:"Visiting or relocating",f3d:"Send the prescription before you land so everything is ready at the counter.",
 refT:"Never miss a refill",refD:"Choose to repeat an order every 30, 60 or 90 days. We remind you on WhatsApp, you confirm, and the next order is ready.",
-payT:"Pay online, safely",payD:"After the pharmacist confirms the price you receive a payment link or clear instructions: online payment link, bank transfer, Whish Money, OMT or Wise. We never ask for card numbers on WhatsApp or on this page.",
+payT:"Pay online, safely",payD:"You pay the pharmacy directly. After the pharmacist confirms the price you receive a payment link or clear instructions: online payment link, bank transfer, Whish Money, OMT or Wise. We never ask for card numbers on WhatsApp or on this page.",
 ordT:"Order for your family",
 fSn:"Your name",fSc:"Country where you live",fSw:"Your WhatsApp number",
 fRn:"Your relative's name",fRp:"Your relative's phone in Lebanon",
 fCol:"Who will collect it at the pharmacy?",col1:"My relative",col2:"A person my relative names",col3:"A courier booked by me or my relative",
 fCn:"Collector's name and phone (if not the relative)",
 fMed:"Medicines (name, dose, quantity). Write 'see prescription' if you will send a photo.",
-fRx:"Prescription",rx1:"Not a prescription medicine",rx2:"I will send the prescription photo on WhatsApp",rx3:"Prescription already on file at the pharmacy",
+fRx:"Prescription",rx1:"Not a prescription medicine",rx2:"I am attaching the prescription below",rx3:"Prescription already on file at the pharmacy",
 fRf:"Repeat this order?",rf0:"No, just this once",rf30:"Every 30 days",rf60:"Every 60 days",rf90:"Every 90 days",
 fPay:"How would you like to pay?",pay1:"Online payment link",
 fOk:"My relative agrees to share their name, phone and prescription with the pharmacy to prepare this order.",
 warn:"Prescription medicines are handed over only after our pharmacist verifies a valid prescription. Narcotic and controlled medicines are dispensed in Lebanon only, in person, with the original prescription.",
-send:"Send my order",fNote:"After you send it, WhatsApp opens so you can attach the prescription photo.",
-msg:"Sending your order...",okOrd:"Order received. Your order number:",waBtn:"Continue on WhatsApp",
+send:"Send my order",fNote:"After you send it, a pharmacist will contact you on WhatsApp to confirm the price.",
+msg:"Sending your order...",okOrd:"Order received. Your order number:",okNext:"A pharmacist will message you on WhatsApp to confirm the price. Please keep this number.",errSend:"Sorry, we could not send this right now. Please try again in a few minutes.",needFile:"Please attach the prescription, or choose another prescription option.",badFile:"Please attach JPG or PNG photos, or PDFs under 3 MB.",fFile:"Prescription photo or PDF (up to 3 files)",cMsg:"Your message",cSend:"Send message",cOk:"Message sent. We will reply on WhatsApp.",
 trT:"Track your order",trO:"Order number",trW:"Your WhatsApp number",trB:"Check status",trNF:"Order not found. Check the number and WhatsApp.",trNA:"Tracking is not available right now.",
 trTotal:"Total to pay:",trPay:"Pay now",trWa:"Payment instructions were sent to you on WhatsApp.",
 st_new:"Received. Our pharmacist is reviewing it.",st_quoted:"Price sent. Waiting for your payment.",st_paid:"Payment confirmed. We are preparing your order.",st_ready:"Ready for your family to collect at the pharmacy.",st_collected:"Collected.",st_cancelled:"Cancelled.",
 faqT:"Questions",
-q1:"Do I need a prescription?",a1:"For prescription-only medicines, yes. Send a clear photo of the prescription on WhatsApp and our pharmacist will verify it.",
+q1:"Do I need a prescription?",a1:"For prescription-only medicines, yes. Attach a clear photo or PDF of the prescription to your order (or send it on WhatsApp when the pharmacist contacts you) and the pharmacist will verify it.",
 q2:"How does my family collect it?",a2:"When the order is ready and paid, we send you a pickup code. The person collecting shows the code and an ID at the pharmacy counter, and our pharmacist hands over the order.",
 q3:"Can someone else collect, or a courier?",a3:"Yes. Your relative can name another person, or you or your relative can book your own courier, who collects at the counter with the code and ID. The pharmacy does not deliver and does not arrange, employ or pay couriers.",
-q4:"How do I pay?",a4:"After the pharmacist confirms the total, you receive a payment link or instructions for the method you chose. Payment is confirmed before the order is prepared.",
+q4:"How do I pay?",a4:"You pay the pharmacy directly. After the pharmacist confirms the total, you receive a payment link or instructions for the method you chose. Payment is confirmed before the order is prepared.",
 q5:"Which medicines are not available this way?",a5:"Narcotic and controlled medicines are dispensed in Lebanon only, in person, with the original prescription. We cannot supply any product that is not legal to supply.",
 q6:"How do repeat orders work?",a6:"Choose every 30, 60 or 90 days when you order. A few days before the next one is due we message you on WhatsApp. Nothing is prepared or charged until you confirm.",
-ctT:"Questions? Talk to our pharmacist",ctD:"Message us on WhatsApp in Arabic, French or English.",ctB:"Chat on WhatsApp",pvL:"Privacy and terms",
+ctT:"Questions?",ctD:"Send us a message and a pharmacist will reply on WhatsApp, in Arabic, French or English.",pvL:"Privacy and terms",
 priv:"Your information and your relative's information are used only to prepare your order and are kept confidential."},
 fr:{h1:"Votre famille au Liban a besoin de médicaments ? Payez depuis l'étranger. Nous les préparons pour elle.",
-sub:"Un pharmacien diplômé au Liban prépare les médicaments. Vous payez en ligne depuis n'importe où dans le monde. Vos parents ou proches viennent simplement les retirer à la pharmacie.",
+sub:"Nous mettons en relation les familles à l'étranger avec des pharmacies agréées au Liban. Un pharmacien prépare les médicaments, vous payez en ligne depuis n'importe où dans le monde, et vos parents ou proches viennent les retirer à la pharmacie.",
 cta:"Commander pour ma famille",trk:"Suivre une commande",
 t1:"Pharmacien diplômé",t2:"Payez de partout, en dollars US",t3:"Prêt à leur arrivée",t4:"Arabe · Français · English",
 howT:"Comment ça marche",
 s1t:"Dites-nous ce qu'il faut",s1d:"Les noms des médicaments ou une photo de l'ordonnance, et les coordonnées de votre proche.",
 s2t:"Nous confirmons le prix",s2d:"Le pharmacien vérifie la commande et vous envoie le total sur WhatsApp.",
-s3t:"Vous payez en ligne",s3d:"Utilisez le lien de paiement ou le moyen de votre choix. Aucun numéro de carte n'est saisi sur ce site.",
+s3t:"Vous payez en ligne",s3d:"Vous payez directement la pharmacie, avec son lien de paiement ou un moyen de votre choix. Aucun numéro de carte n'est saisi sur ce site.",
 s4t:"Prêt au Liban",s4d:"Votre proche retire avec un code de retrait et une pièce d'identité. Vous recevez un message une fois la commande retirée.",
 forT:"Pensé pour les familles réparties entre plusieurs pays",
 f1t:"Médicaments mensuels des parents",f1d:"Tension, diabète, cœur et autres traitements réguliers, renouvelés à date fixe.",
 f2t:"Après une hospitalisation",f2d:"Les ordonnances de sortie ou de consultation, prêtes quand votre famille en a besoin.",
 f3t:"De passage ou en installation",f3d:"Envoyez l'ordonnance avant d'atterrir : tout est prêt au comptoir.",
 refT:"Ne manquez jamais un renouvellement",refD:"Choisissez de répéter une commande tous les 30, 60 ou 90 jours. Nous vous rappelons sur WhatsApp, vous confirmez, et la commande suivante est prête.",
-payT:"Payez en ligne, en sécurité",payD:"Après confirmation du prix par le pharmacien, vous recevez un lien de paiement ou des instructions claires : lien de paiement en ligne, virement, Whish Money, OMT ou Wise. Nous ne demandons jamais de numéro de carte sur WhatsApp ni sur cette page.",
+payT:"Payez en ligne, en sécurité",payD:"Vous payez directement la pharmacie. Après confirmation du prix par le pharmacien, vous recevez un lien de paiement ou des instructions claires : lien de paiement en ligne, virement, Whish Money, OMT ou Wise. Nous ne demandons jamais de numéro de carte sur WhatsApp ni sur cette page.",
 ordT:"Commandez pour votre famille",
 fSn:"Votre nom",fSc:"Pays où vous vivez",fSw:"Votre numéro WhatsApp",
 fRn:"Nom de votre proche",fRp:"Téléphone de votre proche au Liban",
 fCol:"Qui retirera la commande à la pharmacie ?",col1:"Mon proche",col2:"Une personne désignée par mon proche",col3:"Un coursier réservé par moi ou mon proche",
 fCn:"Nom et téléphone de la personne qui retire (si ce n'est pas le proche)",
 fMed:"Médicaments (nom, dosage, quantité). Écrivez « voir ordonnance » si vous envoyez une photo.",
-fRx:"Ordonnance",rx1:"Pas un médicament sur ordonnance",rx2:"J'enverrai la photo de l'ordonnance sur WhatsApp",rx3:"Ordonnance déjà à la pharmacie",
+fRx:"Ordonnance",rx1:"Pas un médicament sur ordonnance",rx2:"Je joins l'ordonnance ci-dessous",rx3:"Ordonnance déjà à la pharmacie",
 fRf:"Répéter cette commande ?",rf0:"Non, une seule fois",rf30:"Tous les 30 jours",rf60:"Tous les 60 jours",rf90:"Tous les 90 jours",
 fPay:"Comment souhaitez-vous payer ?",pay1:"Lien de paiement en ligne",
 fOk:"Mon proche accepte de partager son nom, son téléphone et son ordonnance avec la pharmacie pour préparer cette commande.",
 warn:"Les médicaments sur ordonnance ne sont remis qu'après vérification d'une ordonnance valide par notre pharmacien. Les stupéfiants et médicaments contrôlés sont délivrés uniquement au Liban, en personne, avec l'ordonnance originale.",
-send:"Envoyer ma commande",fNote:"Après l'envoi, WhatsApp s'ouvre pour que vous puissiez joindre la photo de l'ordonnance.",
-msg:"Envoi de votre commande...",okOrd:"Commande reçue. Votre numéro de commande :",waBtn:"Continuer sur WhatsApp",
+send:"Envoyer ma commande",fNote:"Après l'envoi, un pharmacien vous contactera sur WhatsApp pour confirmer le prix.",
+msg:"Envoi de votre commande...",okOrd:"Commande reçue. Votre numéro de commande :",okNext:"Un pharmacien vous écrira sur WhatsApp pour confirmer le prix. Conservez ce numéro.",errSend:"Désolé, nous n'avons pas pu envoyer cela maintenant. Réessayez dans quelques minutes.",needFile:"Veuillez joindre l'ordonnance ou choisir une autre option.",badFile:"Veuillez joindre des photos JPG ou PNG, ou des PDF de moins de 3 Mo.",fFile:"Photo ou PDF de l'ordonnance (3 fichiers maximum)",cMsg:"Votre message",cSend:"Envoyer le message",cOk:"Message envoyé. Nous vous répondrons sur WhatsApp.",
 trT:"Suivre votre commande",trO:"Numéro de commande",trW:"Votre numéro WhatsApp",trB:"Vérifier le statut",trNF:"Commande introuvable. Vérifiez le numéro et le WhatsApp.",trNA:"Le suivi n'est pas disponible pour le moment.",
 trTotal:"Total à payer :",trPay:"Payer maintenant",trWa:"Les instructions de paiement vous ont été envoyées sur WhatsApp.",
 st_new:"Reçue. Notre pharmacien l'examine.",st_quoted:"Prix envoyé. En attente de votre paiement.",st_paid:"Paiement confirmé. Nous préparons votre commande.",st_ready:"Prête à être retirée par votre famille à la pharmacie.",st_collected:"Retirée.",st_cancelled:"Annulée.",
 faqT:"Questions",
-q1:"Ai-je besoin d'une ordonnance ?",a1:"Pour les médicaments sur ordonnance, oui. Envoyez une photo nette sur WhatsApp, notre pharmacien la vérifiera.",
+q1:"Ai-je besoin d'une ordonnance ?",a1:"Pour les médicaments sur ordonnance, oui. Joignez une photo nette ou un PDF à votre commande (ou envoyez-la sur WhatsApp quand le pharmacien vous contacte) ; notre pharmacien la vérifiera.",
 q2:"Comment ma famille retire-t-elle la commande ?",a2:"Quand la commande est prête et payée, nous vous envoyons un code de retrait. La personne présente le code et une pièce d'identité au comptoir et notre pharmacien lui remet la commande.",
 q3:"Quelqu'un d'autre ou un coursier peut-il retirer ?",a3:"Oui. Votre proche peut désigner une autre personne, ou vous ou votre proche pouvez réserver votre propre coursier, qui retire au comptoir avec le code et une pièce d'identité. La pharmacie ne livre pas et n'organise, n'emploie ni ne paie aucun coursier.",
-q4:"Comment payer ?",a4:"Après confirmation du total par le pharmacien, vous recevez un lien de paiement ou les instructions du mode choisi. Le paiement est confirmé avant la préparation de la commande.",
+q4:"Comment payer ?",a4:"Vous payez directement la pharmacie. Après confirmation du total par le pharmacien, vous recevez un lien de paiement ou les instructions du mode choisi. Le paiement est confirmé avant la préparation de la commande.",
 q5:"Quels médicaments ne sont pas disponibles de cette façon ?",a5:"Les stupéfiants et médicaments contrôlés sont délivrés uniquement au Liban, en personne, avec l'ordonnance originale. Nous ne pouvons fournir aucun produit dont la fourniture n'est pas légale.",
 q6:"Comment fonctionnent les commandes répétées ?",a6:"Choisissez tous les 30, 60 ou 90 jours en commandant. Quelques jours avant l'échéance, nous vous écrivons sur WhatsApp. Rien n'est préparé ni facturé tant que vous n'avez pas confirmé.",
-ctT:"Des questions ? Parlez à notre pharmacien",ctD:"Écrivez-nous sur WhatsApp en arabe, français ou anglais.",ctB:"Discuter sur WhatsApp",pvL:"Confidentialité et conditions",
+ctT:"Des questions ?",ctD:"Envoyez-nous un message : un pharmacien vous répondra sur WhatsApp, en arabe, français ou anglais.",pvL:"Confidentialité et conditions",
 priv:"Vos informations et celles de votre proche servent uniquement à préparer votre commande et restent confidentielles."},
 ar:{h1:"عائلتك في لبنان بحاجة إلى دواء؟ ادفع من الخارج، ونحن نجهّزه لهم.",
-sub:"صيدلاني مرخّص في لبنان يحضّر الأدوية. تدفع عبر الإنترنت من أي مكان في العالم، وأهلك أو أقاربك يستلمونها ببساطة من الصيدلية.",
+sub:"نربط العائلات في الخارج بصيدليات مرخّصة في لبنان. يحضّر الصيدلاني الأدوية، وتدفع عبر الإنترنت من أي مكان في العالم، ويستلمها أهلك أو أقاربك من الصيدلية.",
 cta:"اطلب دواءً لعائلتي",trk:"تتبّع طلب",
 t1:"صيدلاني مرخّص",t2:"ادفع من أي مكان، بالدولار",t3:"جاهز عند وصولهم",t4:"عربي · Français · English",
 howT:"كيف يعمل",
 s1t:"أخبرنا بما تحتاج",s1d:"أسماء الأدوية أو صورة الوصفة، ومعلومات قريبك.",
 s2t:"نؤكد السعر",s2d:"يراجع الصيدلاني الطلب ويرسل لك المجموع على واتساب.",
-s3t:"تدفع عبر الإنترنت",s3d:"استخدم رابط الدفع أو الطريقة التي تفضّلها. لا تُكتب بيانات البطاقة على هذا الموقع.",
+s3t:"تدفع عبر الإنترنت",s3d:"تدفع للصيدلية مباشرة، عبر رابط الدفع الخاص بها أو بطريقة تفضّلها. لا تُكتب بيانات البطاقة على هذا الموقع.",
 s4t:"جاهز في لبنان",s4d:"يستلم قريبك برمز استلام وهوية. تصلك رسالة عند الاستلام.",
 forT:"مصمَّم للعائلات الموزّعة بين بلدان",
 f1t:"أدوية الوالدين الشهرية",f1d:"الضغط والسكري والقلب وعلاجات منتظمة أخرى، تتكرر في موعدها.",
 f2t:"بعد الخروج من المستشفى",f2d:"وصفات الخروج أو زيارة الطبيب، جاهزة عندما تحتاجها عائلتك.",
 f3t:"زيارة أو انتقال",f3d:"أرسل الوصفة قبل أن تهبط الطائرة فيكون كل شيء جاهزاً عند الصيدلية.",
 refT:"لا تفوّت أي تجديد",refD:"اختر تكرار الطلب كل 30 أو 60 أو 90 يوماً. نذكّرك على واتساب، فتؤكد، ويكون الطلب التالي جاهزاً.",
-payT:"ادفع عبر الإنترنت بأمان",payD:"بعد أن يؤكد الصيدلاني السعر تصلك رابط دفع أو تعليمات واضحة: رابط دفع إلكتروني أو تحويل مصرفي أو ويش أو OMT أو Wise. لا نطلب أبداً أرقام بطاقات على واتساب أو على هذه الصفحة.",
+payT:"ادفع عبر الإنترنت بأمان",payD:"تدفع للصيدلية مباشرة. بعد أن يؤكد الصيدلاني السعر تصلك رابط دفع أو تعليمات واضحة: رابط دفع إلكتروني أو تحويل مصرفي أو ويش أو OMT أو Wise. لا نطلب أبداً أرقام بطاقات على واتساب أو على هذه الصفحة.",
 ordT:"اطلب لعائلتك",
 fSn:"اسمك",fSc:"البلد الذي تقيم فيه",fSw:"رقم واتساب الخاص بك",
 fRn:"اسم قريبك",fRp:"هاتف قريبك في لبنان",
 fCol:"من سيستلم الطلب من الصيدلية؟",col1:"قريبي",col2:"شخص يسمّيه قريبي",col3:"مندوب أحجزه أنا أو قريبي",
 fCn:"اسم المستلم وهاتفه (إن لم يكن القريب)",
 fMed:"الأدوية (الاسم، الجرعة، الكمية). اكتب «انظر الوصفة» إذا سترسل صورة.",
-fRx:"الوصفة الطبية",rx1:"ليس دواءً بوصفة",rx2:"سأرسل صورة الوصفة على واتساب",rx3:"الوصفة موجودة لدى الصيدلية",
+fRx:"الوصفة الطبية",rx1:"ليس دواءً بوصفة",rx2:"أرفق الوصفة أدناه",rx3:"الوصفة موجودة لدى الصيدلية",
 fRf:"هل تكرر هذا الطلب؟",rf0:"لا، هذه المرة فقط",rf30:"كل 30 يوماً",rf60:"كل 60 يوماً",rf90:"كل 90 يوماً",
 fPay:"كيف تفضّل أن تدفع؟",pay1:"رابط دفع إلكتروني",
 fOk:"يوافق قريبي على مشاركة اسمه وهاتفه ووصفته مع الصيدلية لتحضير هذا الطلب.",
 warn:"لا تُسلَّم الأدوية التي تتطلب وصفة إلا بعد أن يتحقق الصيدلاني من وصفة صالحة. تُصرف المخدرات والأدوية الخاضعة للرقابة في لبنان فقط وبشكل شخصي مع الوصفة الأصلية.",
-send:"أرسل طلبي",fNote:"بعد الإرسال يفتح واتساب لتتمكن من إرفاق صورة الوصفة.",
-msg:"جارٍ إرسال طلبك...",okOrd:"تم استلام الطلب. رقم طلبك:",waBtn:"المتابعة على واتساب",
+send:"أرسل طلبي",fNote:"بعد الإرسال سيتواصل معك صيدلاني على واتساب لتأكيد السعر.",
+msg:"جارٍ إرسال طلبك...",okOrd:"تم استلام الطلب. رقم طلبك:",okNext:"سيراسلك صيدلاني على واتساب لتأكيد السعر. يرجى الاحتفاظ بهذا الرقم.",errSend:"عذراً، تعذّر الإرسال الآن. يرجى المحاولة بعد دقائق.",needFile:"يرجى إرفاق الوصفة أو اختيار خيار آخر.",badFile:"يرجى إرفاق صور JPG أو PNG أو ملفات PDF أقل من 3 ميغابايت.",fFile:"صورة أو ملف PDF للوصفة (حتى 3 ملفات)",cMsg:"رسالتك",cSend:"أرسل الرسالة",cOk:"تم إرسال الرسالة. سنرد عليك على واتساب.",
 trT:"تتبّع طلبك",trO:"رقم الطلب",trW:"رقم واتساب الخاص بك",trB:"تحقق من الحالة",trNF:"لم يتم العثور على الطلب. تحقق من الرقم وواتساب.",trNA:"التتبع غير متاح حالياً.",
 trTotal:"المبلغ المطلوب:",trPay:"ادفع الآن",trWa:"أُرسلت إليك تعليمات الدفع على واتساب.",
 st_new:"تم الاستلام. الصيدلاني يراجعه.",st_quoted:"أُرسل السعر. بانتظار الدفع.",st_paid:"تم تأكيد الدفع. نحضّر طلبك.",st_ready:"جاهز لتستلمه عائلتك من الصيدلية.",st_collected:"تم الاستلام.",st_cancelled:"ملغى.",
 faqT:"أسئلة",
-q1:"هل أحتاج وصفة طبية؟",a1:"للأدوية التي تتطلب وصفة نعم. أرسل صورة واضحة على واتساب وسيتحقق منها الصيدلاني.",
+q1:"هل أحتاج وصفة طبية؟",a1:"للأدوية التي تتطلب وصفة نعم. أرفق صورة واضحة أو ملف PDF بطلبك (أو أرسلها على واتساب عندما يتواصل معك الصيدلاني) وسيتحقق منها الصيدلاني.",
 q2:"كيف تستلم عائلتي الطلب؟",a2:"عندما يصبح الطلب جاهزاً ومدفوعاً نرسل لك رمز استلام. يُبرز المستلم الرمز وهويته عند الصيدلية ويسلّمه الصيدلاني الطلب.",
 q3:"هل يستطيع شخص آخر أو مندوب الاستلام؟",a3:"نعم. يستطيع قريبك تسمية شخص آخر، أو يمكنك أنت أو قريبك حجز مندوب من اختياركم يستلم عند الصيدلية بالرمز والهوية. الصيدلية لا توصّل ولا تنظّم ولا توظّف ولا تدفع لأي مندوب.",
-q4:"كيف أدفع؟",a4:"بعد أن يؤكد الصيدلاني المجموع تصلك رابط دفع أو تعليمات الطريقة التي اخترتها. يُؤكَّد الدفع قبل تحضير الطلب.",
+q4:"كيف أدفع؟",a4:"تدفع للصيدلية مباشرة. بعد أن يؤكد الصيدلاني المجموع تصلك رابط دفع أو تعليمات الطريقة التي اخترتها. يُؤكَّد الدفع قبل تحضير الطلب.",
 q5:"ما الأدوية غير المتوفرة بهذه الطريقة؟",a5:"المخدرات والأدوية الخاضعة للرقابة تُصرف في لبنان فقط وبشكل شخصي مع الوصفة الأصلية. ولا يمكننا توفير أي منتج لا يجوز قانونياً توفيره.",
 q6:"كيف تعمل الطلبات المتكررة؟",a6:"اختر كل 30 أو 60 أو 90 يوماً عند الطلب. قبل موعد الطلب التالي بأيام نراسلك على واتساب. لا يُحضَّر ولا يُحاسَب أي شيء حتى تؤكد.",
-ctT:"لديك أسئلة؟ تحدّث مع الصيدلاني",ctD:"راسلنا على واتساب بالعربية أو الفرنسية أو الإنكليزية.",ctB:"تحدّث على واتساب",pvL:"الخصوصية والشروط",
+ctT:"لديك أسئلة؟",ctD:"أرسل لنا رسالة وسيرد عليك صيدلاني على واتساب بالعربية أو الفرنسية أو الإنكليزية.",pvL:"الخصوصية والشروط",
 priv:"تُستخدم معلوماتك ومعلومات قريبك فقط لتحضير الطلب وتبقى سرية."}
 };
 var cur="en";
@@ -319,42 +322,56 @@ if(!T[first]){var nl=(navigator.language||"en").slice(0,2).toLowerCase(); first=
 setLang(first);
 
 var COL={col1:"Relative in person",col2:"Person named by relative",col3:"Courier booked by sender or relative"};
-var RXM={rx1:"Not a prescription medicine",rx2:"Prescription photo to be sent on WhatsApp",rx3:"Prescription already on file"};
-function waUrl(t){return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t);}
+var RXM={rx1:"Not a prescription medicine",rx2:"Prescription file attached to the order",rx3:"Prescription already on file"};
 var HDR={"Content-Type":"application/json","ngrok-skip-browser-warning":"1"};
 
-document.getElementById("f").addEventListener("submit",function(ev){
+function readFileAsPayload(file){
+  return new Promise(function(resolve,reject){
+    if(file.type==="application/pdf"){
+      if(file.size>3300000){reject(new Error("big"));return;}
+      var r=new FileReader(); r.onload=function(){resolve({name:file.name,type:file.type,data:String(r.result).split(",")[1]});}; r.onerror=reject; r.readAsDataURL(file); return;
+    }
+    if(!/^image\//.test(file.type)){reject(new Error("type"));return;}
+    var img=new Image(), u=URL.createObjectURL(file);
+    img.onload=function(){
+      var max=1800, k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas");
+      c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(u);
+      c.toBlob(function(bl){
+        if(!bl||bl.size>3400000){reject(new Error("big"));return;}
+        var r2=new FileReader(); r2.onload=function(){resolve({name:(file.name||"prescription").replace(/\.[^.]+$/,"")+".jpg",type:"image/jpeg",data:String(r2.result).split(",")[1]});}; r2.onerror=reject; r2.readAsDataURL(bl);
+      },"image/jpeg",0.82);
+    };
+    img.onerror=function(){reject(new Error("type"));}; img.src=u;
+  });
+}
+document.getElementById("f").addEventListener("submit",async function(ev){
   ev.preventDefault();
-  var f=ev.target, v=function(n){return f.elements[n].value.trim();};
-  var rf=Number(f.elements.rf.value);
-  var text="NEW ORDER (collection at the pharmacy)\n"+
-    "Sender: "+v("sn")+" ("+v("sc")+")\nSender WhatsApp: "+v("sw")+"\n\n"+
-    "Relative: "+v("rn")+"\nPhone: "+v("rp")+"\n"+
-    "Collector: "+COL[f.elements.col.value]+(v("cn")?" - "+v("cn"):"")+"\n\n"+
-    "Medicines: "+v("med")+"\nPrescription: "+RXM[f.elements.rx.value]+(rf?"\nRepeat every "+rf+" days":"")+"\nPayment: "+v("pay")+"\n"+
-    "Relative consent to share data: YES";
-  submitOrder(f,v,rf,text);
-});
-async function submitOrder(f,v,rf,text){
-  var m=document.getElementById("msg"); m.textContent=T[cur].msg;
-  if(!API_URL){ window.open(waUrl(text),"_blank"); return; }
+  var f=ev.target, v=function(n){return f.elements[n].value.trim();}, m=document.getElementById("msg"), btn=f.querySelector("button[type=submit]");
+  var chosen=Array.prototype.slice.call(document.getElementById("files").files).slice(0,3);
+  if(f.elements.rx.value==="rx2" && !chosen.length){ m.textContent=T[cur].needFile; return; }
+  m.textContent=T[cur].msg; btn.disabled=true;
   try{
+    var files=[]; for(var i=0;i<chosen.length;i++){ files.push(await readFileAsPayload(chosen[i])); }
+    var rf=Number(f.elements.rf.value);
     var r=await fetch(API_URL+"/api/orders",{method:"POST",headers:HDR,body:JSON.stringify({
       sender_name:v("sn"),sender_country:v("sc"),sender_whatsapp:v("sw"),relative_name:v("rn"),relative_phone:v("rp"),
       collector_type:COL[f.elements.col.value],collector_info:v("cn"),medicines:v("med"),rx_status:RXM[f.elements.rx.value],
-      payment_method:v("pay"),refill_every_days:rf||null,relative_consent:document.getElementById("ok").checked})});
+      payment_method:v("pay"),refill_every_days:rf||null,relative_consent:document.getElementById("ok").checked,files:files})});
     if(!r.ok) throw new Error("http "+r.status);
     var j=await r.json();
-    var url=waUrl("Order "+j.order_no+"\n"+text);
-    m.textContent=T[cur].okOrd+" "+j.order_no;
-    var a=document.createElement("a"); a.href=url; a.target="_blank"; a.rel="noopener"; a.className="btn"; a.textContent=T[cur].waBtn;
-    m.appendChild(document.createElement("br")); m.appendChild(a);
-    window.open(url,"_blank"); f.reset();
-  }catch(e){ window.open(waUrl(text),"_blank"); }
-}
+    m.style.whiteSpace="pre-line"; m.textContent=T[cur].okOrd+" "+j.order_no+"\n"+T[cur].okNext; f.reset();
+  }catch(e){ m.textContent=(e&&(e.message==="big"||e.message==="type"))?T[cur].badFile:T[cur].errSend; }
+  btn.disabled=false;
+});
+document.getElementById("cf").addEventListener("submit",async function(ev){
+  ev.preventDefault(); var f=ev.target, o=document.getElementById("cout"); o.textContent=T[cur].msg;
+  try{
+    var r=await fetch(API_URL+"/api/contact",{method:"POST",headers:HDR,body:JSON.stringify({name:f.elements.name.value.trim(),whatsapp:f.elements.wa.value.trim(),message:f.elements.msg.value.trim()})});
+    if(!r.ok) throw new Error("http "+r.status); o.textContent=T[cur].cOk; f.reset();
+  }catch(e){ o.textContent=T[cur].errSend; }
+});
 
-document.getElementById("waF").href=waUrl("Hello");
-document.getElementById("ctA").href=waUrl("Hello");
 if(API_URL){ document.getElementById("track").style.display="block"; }
 document.getElementById("tf").addEventListener("submit",async function(ev){
   ev.preventDefault(); var f=ev.target, out=document.getElementById("tout"); out.textContent="";
